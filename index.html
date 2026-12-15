@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CIVG Deportistas · Póliza de Accidentes</title>
+    <meta
+      name="description"
+      content="Póliza de Accidentes para Deportistas, beneficio exclusivo para todos los socios del CIVG. Cobertura de $5.000,00 en GMA, $10.000,00 en Muerte e Invalidez y Atención Domiciliaria + Ambulancia por $127,00 anuales."
+    />
+    <meta property="og:title" content="CIVG Deportistas · Póliza de Accidentes" />
+    <meta
+      property="og:description"
+      content="Que duela la fractura, no la factura. Prima anual individual de $127,00 exclusiva para socios del CIVG."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="#hero" class="brand-lockup" aria-label="Inicio CIVG Deportistas">
+          <svg
+            class="brand-mark"
+            width="24"
+            height="24"
+            viewBox="0 0 32 32"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M16 4L26 8.5V16.5C26 22.3 21.7 27 16 28.5C10.3 27 6 22.3 6 16.5V8.5L16 4Z"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M11.5 16.5L14.5 19.5L20.5 13.5"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>CIVG Deportistas</span>
+        </a>
+
+        <nav class="header-links" aria-label="Navegación principal">
+          <a href="#coberturas" class="nav-link">Coberturas</a>
+          <a href="#simulador" class="nav-link">Comparativa</a>
+          <a href="#beneficios" class="nav-link">Disciplinas</a>
+          <a href="#solicitar" class="nav-link">Corredores</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="icon-btn"
+            id="theme-toggle"
+            aria-label="Cambiar a tema oscuro"
+          >
+            <svg
+              id="theme-icon-sun"
+              width="19"
+              height="19"
+              viewBox="0 0 256 256"
+              fill="none"
+              aria-hidden="true"
+            >
+              <circle cx="128" cy="128" r="52" stroke="currentColor" stroke-width="18" />
+              <line x1="128" y1="24" x2="128" y2="44" stroke="currentColor" stroke-width="18" stroke-linecap="round" />
+              <line x1="128" y1="212" x2="128" y2="232" stroke="currentColor" stroke-width="18" stroke-linecap="round" />
+              <line x1="24" y1="128" x2="44" y2="128" stroke="currentColor" stroke-width="18" stroke-linecap="round" />
+              <line x1="212" y1="128" x2="232" y2="128" stroke="currentColor" stroke-width="18" stroke-linecap="round" />
+              <line x1="54" y1="54" x2="68" y2="68" stroke="currentColor" stroke-width="18" stroke-linecap="round" />
+              <line x1="188" y1="188" x2="202" y2="202" stroke="currentColor" stroke-width="18" stroke-linecap="round" />
+              <line x1="54" y1="202" x2="68" y2="188" stroke="currentColor" stroke-width="18" stroke-linecap="round" />
+              <line x1="188" y1="68" x2="202" y2="54" stroke="currentColor" stroke-width="18" stroke-linecap="round" />
+            </svg>
+            <svg
+              id="theme-icon-moon"
+              width="19"
+              height="19"
+              viewBox="0 0 256 256"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M210.69 158.18A96.78 96.78 0 0 1 192 160 96.11 96.11 0 0 1 96 64a96.78 96.78 0 0 1 1.82-18.69A96.04 96.04 0 1 0 210.69 158.18Z"
+                stroke="currentColor"
+                stroke-width="18"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn bag-trigger"
+            id="bag-trigger"
+            aria-label="Abrir resumen de solicitud"
+          >
+            <span>Solicitud</span>
+            <span class="bag-count tabular-nums" id="bag-count">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="hero" class="hero">
+        <canvas id="hero-gl-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+        <div class="hero-bg-slideshow" id="hero-bg-slideshow" aria-hidden="true">
+          <img
+            src="/src/assets/images/hero_sport_futbol_1797260873177.jpg"
+            alt=""
+            class="hero-bg-slide is-active"
+            data-slide-id="futbol"
+            referrerpolicy="no-referrer"
+          />
+          <img
+            src="/src/assets/images/hero_sport_tenis_padel_1797260873102.jpg"
+            alt=""
+            class="hero-bg-slide"
+            data-slide-id="tenis-padel"
+            referrerpolicy="no-referrer"
+          />
+          <img
+            src="/src/assets/images/hero_sport_natacion_1797260872956.jpg"
+            alt=""
+            class="hero-bg-slide"
+            data-slide-id="natacion"
+            referrerpolicy="no-referrer"
+          />
+          <img
+            src="/src/assets/images/hero_sport_beach_voley_1797260874221.jpg"
+            alt=""
+            class="hero-bg-slide"
+            data-slide-id="beach-voley"
+            referrerpolicy="no-referrer"
+          />
+          <img
+            src="/src/assets/images/hero_sport_golf_softball_1797260875761.jpg"
+            alt=""
+            class="hero-bg-slide"
+            data-slide-id="golf-softball"
+            referrerpolicy="no-referrer"
+          />
+          <div class="hero-bg-scrim"></div>
+        </div>
+
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="hero-kicker">
+              <span>Beneficio exclusivo para todos los socios del CIVG</span>
+              <span class="kicker-sep" aria-hidden="true">·</span>
+              <span>Póliza de Accidentes para Deportistas</span>
+            </div>
+
+            <h1 class="hero-title">
+              “Que duela la
+              <span class="hero-title-nowrap">
+                <span class="hero-title-highlight">fractura</span>,
+              </span>
+              <span class="hero-title-nowrap">no la factura”.</span>
+            </h1>
+
+            <p class="hero-sub">
+              Respaldo médico y financiero diseñado para atletas y socios activos del CIVG. Entrena y compite con cobertura inmediata ante lesiones, traslado en ambulancia y atención domiciliaria.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#solicitar" class="btn btn-primary">
+                Solicitar Póliza · $127,00
+              </a>
+              <a href="#coberturas" class="btn btn-ghost hero-btn-ghost">
+                Ver Coberturas
+              </a>
+            </div>
+
+            <div class="hero-proof-strip" aria-label="Resumen de beneficios">
+              <div class="proof-cell">
+                <span class="proof-value tabular-nums">$5.000,00</span>
+                <span class="proof-label">Gastos Médicos (GMA)</span>
+              </div>
+              <div class="proof-cell">
+                <span class="proof-value tabular-nums">$10.000,00</span>
+                <span class="proof-label">Muerte e Invalidez Total</span>
+              </div>
+              <div class="proof-cell">
+                <span class="proof-value">INCLUIDO</span>
+                <span class="proof-label">Atención Domiciliaria + Ambulancia</span>
+              </div>
+            </div>
+
+            <div class="hero-bg-switcher" id="hero-bg-switcher" role="tablist" aria-label="Escenarios deportivos de fondo">
+              <button type="button" role="tab" aria-selected="true" class="hero-bg-tab is-active" data-slide-index="0">
+                Fútbol
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="hero-bg-tab" data-slide-index="1">
+                Tenis &amp; Pádel
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="hero-bg-tab" data-slide-index="2">
+                Natación
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="hero-bg-tab" data-slide-index="3">
+                Beach &amp; Voleyball
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="hero-bg-tab" data-slide-index="4">
+                Golf &amp; Campo
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-stage" id="hero-stage">
+            <div class="poster-tilt-wrap" id="poster-tilt-wrap">
+              <img
+                src="/assets/aistudio/__127_00_0b8d2859.png"
+                alt="Póliza de Accidentes para Deportistas CIVG: pierna enyesada con factura médica, coberturas de $5.000 en GMA, $10.000 en muerte e invalidez, atención domiciliaria y prima anual individual de $127,00"
+                class="poster-img"
+                referrerpolicy="no-referrer"
+                width="900"
+                height="1200"
+              />
+            </div>
+
+            <div class="poster-caption-bar">
+              <div class="poster-tabs" id="poster-tabs" role="tablist" aria-label="Puntos clave de la póliza">
+                <button type="button" role="tab" aria-selected="true" class="poster-tab is-active" data-highlight-index="0">
+                  GMA $5.000
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="poster-tab" data-highlight-index="1">
+                  Ambulancia
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="poster-tab" data-highlight-index="2">
+                  Prima $127
+                </button>
+              </div>
+              <p class="poster-note" id="poster-note">
+                Cobertura de hasta $5.000,00 en Gastos Médicos por Accidentes para emergencias, estudios e intervenciones.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="coberturas" class="coverage-section">
+        <div class="container">
+          <div class="section-header-row" id="simulador">
+            <div>
+              <p class="section-kicker">
+                Cobertura integral · Prima anual fija de $127,00
+              </p>
+              <h2 class="section-title">
+                Compara la factura sin seguro frente a tu póliza CIVG
+              </h2>
+            </div>
+            <p class="section-sub">
+              Desliza para comparar el gasto directo en clínica ante una lesión deportiva versus la protección de Gastos Médicos por Accidentes de hasta $5.000,00.
+            </p>
+          </div>
+
+          <div class="coverage-grid">
+            <div class="sim-card">
+              <div>
+                <div class="scenario-tabs" id="scenario-tabs" role="tablist" aria-label="Escenarios de lesión deportiva"></div>
+
+                <div class="comparison-wrap" id="comparison-wrap">
+                  <div class="comparison-layer comparison-uninsured">
+                    <div class="layer-header">
+                      <span class="layer-title">Sin Póliza · Factura Directa</span>
+                      <span class="layer-badge-warn">100% a tu cargo</span>
+                    </div>
+
+                    <div class="invoice-rows" id="uninsured-invoice-rows"></div>
+
+                    <div class="invoice-total-bar">
+                      <span class="invoice-total-label" id="uninsured-total-label">
+                        Total factura clínica (45 días de recuperación)
+                      </span>
+                      <span class="invoice-total-val tabular-nums" id="uninsured-total-val">
+                        $3.850,00
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="comparison-layer comparison-insured" id="comparison-insured">
+                    <div class="layer-header">
+                      <span class="layer-title">Con Póliza CIVG Deportistas</span>
+                      <span class="layer-badge-text">Cubierto por GMA</span>
+                    </div>
+
+                    <div class="invoice-rows" id="insured-invoice-rows"></div>
+
+                    <div class="invoice-total-bar">
+                      <span class="invoice-total-label">
+                        Tu pago médico directo (Prima anual $127,00)
+                      </span>
+                      <span class="invoice-total-val is-volt tabular-nums" id="insured-total-val">
+                        $0,00
+                      </span>
+                    </div>
+                  </div>
+
+                  <div
+                    class="comparison-handle"
+                    id="comparison-handle"
+                    role="slider"
+                    tabindex="0"
+                    aria-label="Comparar escenario con póliza y sin póliza"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="62"
+                  >
+                    <div class="handle-line"></div>
+                    <div class="handle-knob" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path
+                          d="M8 7L3 12L8 17M16 7L21 12L16 17"
+                          stroke="currentColor"
+                          stroke-width="2.4"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sim-controls-row">
+                <div class="segmented-control" role="tablist" aria-label="Vista del comparador">
+                  <button type="button" role="tab" aria-selected="false" class="seg-btn" id="seg-btn-insured">
+                    Con Póliza CIVG
+                  </button>
+                  <button type="button" role="tab" aria-selected="false" class="seg-btn" id="seg-btn-uninsured">
+                    Sin Póliza
+                  </button>
+                </div>
+
+                <span class="sim-savings-note tabular-nums">
+                  Ahorro neto frente a esta lesión:
+                  <strong id="sim-savings-val">$3.723,00</strong>
+                </span>
+              </div>
+            </div>
+
+            <aside class="official-table-card" aria-label="Tabla oficial de coberturas">
+              <div>
+                <div class="official-card-head">
+                  <h3 class="official-card-title">Tabla Oficial de Coberturas</h3>
+                  <p class="official-card-sub">
+                    Beneficio exclusivo para todos los socios del CIVG
+                  </p>
+                </div>
+
+                <div class="coverage-rows" id="official-coverage-rows"></div>
+              </div>
+
+              <div class="premium-banner">
+                <div>
+                  <div class="premium-banner-label">PRIMA ANUAL INDIVIDUAL</div>
+                  <div class="premium-banner-sub">Vigencia completa de 12 meses</div>
+                </div>
+                <div class="premium-banner-price tabular-nums">$ 127,00</div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="beneficios" class="bento-section">
+        <div class="container">
+          <p class="section-kicker">Cobertura pensada para la práctica real</p>
+          <h2 class="section-title">
+            Protección activa en cada entrenamiento y competencia
+          </h2>
+
+          <div class="bento-grid">
+            <article class="bento-tile bento-tall">
+              <div>
+                <div class="bento-number">01. Disciplinas cubiertas</div>
+                <h3 class="bento-title">
+                  Selecciona tu disciplina y revisa el respaldo en cancha o campo
+                </h3>
+                <p class="bento-desc">
+                  La póliza acompaña a los socios del CIVG en actividades deportivas recreativas, entrenamientos regulares y torneos internos del club.
+                </p>
+
+                <div class="discipline-tabs" id="bento-discipline-tabs" role="tablist" aria-label="Disciplinas deportivas"></div>
+              </div>
+
+              <div class="discipline-detail-box">
+                <div class="discipline-headline" id="discipline-headline"></div>
+                <p class="bento-desc bento-desc-compact" id="discipline-description"></p>
+                <p class="discipline-risk">
+                  <strong>Eventos frecuentes cubiertos:</strong>
+                  <span id="discipline-risk-text"></span>
+                </p>
+              </div>
+            </article>
+
+            <div class="bento-side-col">
+              <article class="bento-tile bento-subtile">
+                <div>
+                  <div class="bento-number">02. Respuesta inmediata</div>
+                  <h3 class="bento-title">
+                    Atención Domiciliaria + Ambulancia incluida
+                  </h3>
+                  <p class="bento-desc">
+                    Cuando ocurre un imprevisto en plena actividad física, cuentas con traslado de emergencia en ambulancia y atención médica domiciliaria sin pago adicional.
+                  </p>
+                </div>
+              </article>
+
+              <article class="bento-tile bento-subtile">
+                <canvas id="specs-gl-canvas" class="specs-canvas" aria-hidden="true"></canvas>
+                <div class="bento-canvas-content">
+                  <div class="bento-number">03. Costo anual transparente</div>
+                  <h3 class="bento-title">365 días de respaldo continuo</h3>
+                  <div class="daily-rate-row">
+                    <span class="daily-rate-num tabular-nums">$0,35</span>
+                    <span class="bento-desc bento-desc-compact">
+                      por día · Prima anual $127,00
+                    </span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="solicitar" class="order-section">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <p class="section-kicker">Afiliación directa · Socios del CIVG</p>
+              <h2 class="section-title">Configura y solicita tu póliza</h2>
+            </div>
+            <p class="section-sub">
+              Elige la cantidad de pólizas anuales o envía tus datos directamente a nuestros corredores autorizados para emitir tu certificado.
+            </p>
+          </div>
+
+          <div class="order-grid">
+            <div class="panel-card">
+              <h3 class="bento-title">Configurador de Póliza</h3>
+              <div class="order-price-row">
+                <span class="order-price tabular-nums" id="order-price">$127,00</span>
+                <span class="order-price-sub tabular-nums" id="order-price-sub">
+                  Prima anual (1 solicitante)
+                </span>
+              </div>
+
+              <div class="config-group">
+                <label for="applicants-count-input" class="config-label">
+                  Número de solicitantes
+                </label>
+                <div class="applicants-control-row">
+                  <div class="applicants-stepper">
+                    <button
+                      type="button"
+                      class="applicants-step-btn"
+                      id="applicants-dec-btn"
+                      aria-label="Disminuir número de solicitantes"
+                      disabled
+                    >
+                      −
+                    </button>
+                    <input
+                      id="applicants-count-input"
+                      type="number"
+                      inputmode="numeric"
+                      min="1"
+                      max="50"
+                      step="1"
+                      class="applicants-input tabular-nums"
+                      value="1"
+                    />
+                    <button
+                      type="button"
+                      class="applicants-step-btn"
+                      id="applicants-inc-btn"
+                      aria-label="Aumentar número de solicitantes"
+                    >
+                      +
+                    </button>
+                  </div>
+                  <span class="applicants-hint tabular-nums">
+                    $127,00 c/u · Máx. 50
+                  </span>
+                </div>
+                <span class="form-error" id="applicants-count-error" role="alert" hidden></span>
+              </div>
+
+              <div class="config-group">
+                <span class="config-label">Disciplina principal</span>
+                <div class="discipline-chips-grid" id="order-discipline-chips" role="radiogroup" aria-label="Disciplina deportiva"></div>
+              </div>
+
+              <div class="spec-list">
+                <div class="spec-row">
+                  <span class="spec-key">Gastos Médicos por Accidentes</span>
+                  <span class="spec-val tabular-nums">$5.000,00</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-key">Muerte / Invalidez Permanente</span>
+                  <span class="spec-val tabular-nums">$10.000,00</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-key">Atención Domiciliaria + Ambulancia</span>
+                  <span class="spec-val">Incluido</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <h3 class="bento-title">Solicitar Emisión</h3>
+              <p class="bento-desc bento-desc-lead">
+                Completa tus datos de socio CIVG, captura tu documento y envíalo todo por WhatsApp al +58 424 934 6642.
+              </p>
+
+              <form class="enrollment-form" id="enrollment-form" novalidate>
+                <div class="form-row-2">
+                  <div class="form-field">
+                    <label for="enroll-name" class="form-label">Nombre y apellido</label>
+                    <input
+                      id="enroll-name"
+                      type="text"
+                      class="form-input"
+                      placeholder="Ej. Carlos Mendoza"
+                    />
+                    <span class="form-error" id="error-fullName" role="alert" hidden></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="enroll-member" class="form-label">N° Socio CIVG</label>
+                    <input
+                      id="enroll-member"
+                      type="text"
+                      class="form-input"
+                      placeholder="Ej. CIVG-4821"
+                    />
+                    <span class="form-error" id="error-memberId" role="alert" hidden></span>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-field">
+                    <label for="enroll-phone" class="form-label">Teléfono / WhatsApp</label>
+                    <input
+                      id="enroll-phone"
+                      type="tel"
+                      class="form-input"
+                      placeholder="+58 424 000 0000"
+                    />
+                    <span class="form-error" id="error-phone" role="alert" hidden></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="enroll-email" class="form-label">Correo electrónico</label>
+                    <input
+                      id="enroll-email"
+                      type="email"
+                      class="form-input"
+                      placeholder="socio@correo.com"
+                    />
+                    <span class="form-error" id="error-email" role="alert" hidden></span>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <div class="doc-header-row">
+                    <label for="enroll-doc-photo" class="form-label">
+                      Documento personal (CI o Pasaporte)
+                    </label>
+                    <div class="doc-type-switch" id="doc-type-switch" role="radiogroup" aria-label="Tipo de documento">
+                      <button type="button" role="radio" aria-checked="true" class="doc-type-btn is-active" data-doc-type="ci">
+                        C.I.
+                      </button>
+                      <button type="button" role="radio" aria-checked="false" class="doc-type-btn" data-doc-type="pasaporte">
+                        Pasaporte
+                      </button>
+                    </div>
+                  </div>
+
+                  <input
+                    id="enroll-doc-photo"
+                    type="file"
+                    accept="image/*"
+                    capture="environment"
+                    class="doc-file-input"
+                  />
+
+                  <label for="enroll-doc-photo" class="doc-capture-box" id="doc-capture-box">
+                    <span class="doc-capture-icon" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                        <circle cx="12" cy="13" r="4" />
+                      </svg>
+                    </span>
+                    <span class="doc-capture-copy">
+                      <span class="doc-capture-title" id="doc-capture-title">
+                        Tomar foto o subir C.I.
+                      </span>
+                      <span class="doc-capture-sub">
+                        Imagen legible en JPG, PNG o WebP (máx. 10 MB)
+                      </span>
+                    </span>
+                  </label>
+
+                  <div class="doc-preview-card" id="doc-preview-card" hidden>
+                    <img
+                      src=""
+                      alt="Vista previa de C.I."
+                      class="doc-preview-thumb"
+                      id="doc-preview-thumb"
+                    />
+                    <div class="doc-preview-meta">
+                      <div class="doc-preview-name" id="doc-preview-name"></div>
+                      <div class="doc-preview-sub tabular-nums" id="doc-preview-sub"></div>
+                    </div>
+                    <div class="doc-preview-actions">
+                      <label for="enroll-doc-photo" class="doc-action-btn">Cambiar</label>
+                      <button type="button" class="doc-action-btn is-remove" id="doc-remove-btn">
+                        Quitar
+                      </button>
+                    </div>
+                  </div>
+
+                  <span class="form-error" id="enroll-doc-error" role="alert" hidden></span>
+                </div>
+
+                <button type="submit" class="btn btn-volt btn-full" id="submit-enrollment-btn">
+                  Enviar por WhatsApp (+58 424 934 6642)
+                </button>
+              </form>
+
+              <a
+                id="wa-direct-anchor"
+                href="#solicitar"
+                target="_blank"
+                rel="noopener noreferrer"
+                hidden
+                aria-hidden="true"
+                tabindex="-1"
+              >
+                WhatsApp
+              </a>
+
+              <div class="form-success-box" role="status" id="enrollment-success" hidden>
+                <div class="form-success-title" id="enrollment-success-title"></div>
+                <p class="form-success-text" id="enrollment-success-text"></p>
+                <div class="whatsapp-actions-stack">
+                  <a
+                    href="#solicitar"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-primary btn-full"
+                    id="open-whatsapp-btn"
+                  >
+                    Abrir WhatsApp y Enviar Datos
+                  </a>
+                  <button
+                    type="button"
+                    class="btn btn-ghost btn-full"
+                    id="share-doc-whatsapp-btn"
+                    hidden
+                  >
+                    Compartir Foto + Datos por WhatsApp
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-ghost btn-full"
+                    id="copy-doc-image-btn"
+                    hidden
+                  >
+                    Copiar foto de C.I. para pegar
+                  </button>
+                </div>
+              </div>
+
+              <div class="brokers-block">
+                <div class="brokers-heading">Corredores de la actividad aseguradora</div>
+                <div class="brokers-list">
+                  <div class="broker-item">
+                    <div class="broker-name">Noel Yemes</div>
+                    <div class="broker-license">CAA-00886</div>
+                  </div>
+                  <div class="broker-item">
+                    <div class="broker-name">Marcos Malavé</div>
+                    <div class="broker-license">CAA-00158</div>
+                  </div>
+                </div>
+                <div class="brokers-direct-links">
+                  <a href="tel:+584249346642" class="broker-link">+58 424 934 6642</a>
+                  <a href="mailto:noelyemes@gmail.com" class="broker-link">noelyemes@gmail.com</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span class="footer-brand">CIVG · Póliza de Accidentes para Deportistas</span>
+        <span>
+          Corredores: Noel Yemes (CAA-00886) · Marcos Malavé (CAA-00158)
+        </span>
+        <span>+58 424 934 6642 · noelyemes@gmail.com</span>
+      </div>
+    </footer>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    <aside
+      class="bag-drawer"
+      id="bag-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawer-title"
+      hidden
+    >
+      <div class="drawer-header">
+        <h2 id="drawer-title" class="drawer-title">Tu Solicitud</h2>
+        <button
+          type="button"
+          class="icon-btn"
+          id="drawer-close"
+          aria-label="Cerrar resumen de solicitud"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M18 6L6 18M6 6L18 18"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-body" id="drawer-body">
+        <div class="drawer-empty" id="drawer-empty">
+          <p>Aún no has agregado pólizas a tu solicitud.</p>
+          <a href="#solicitar" class="btn btn-primary" id="drawer-empty-cta">
+            Configurar Póliza
+          </a>
+        </div>
+
+        <div class="drawer-items" id="drawer-items" hidden></div>
+      </div>
+
+      <div class="drawer-footer" id="drawer-footer" hidden>
+        <div class="drawer-total-row">
+          <span id="drawer-total-label">Total anual (0 pólizas)</span>
+          <span class="drawer-total tabular-nums" id="drawer-total">$0,00</span>
+        </div>
+        <p class="drawer-doc-note" id="drawer-doc-note" hidden></p>
+        <div class="drawer-actions-stack">
+          <a
+            href="#solicitar"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-volt btn-full"
+            id="drawer-whatsapp-btn"
+          >
+            Enviar por WhatsApp (+58 424 934 6642)
+          </a>
+          <button type="button" class="btn btn-primary btn-full" id="checkout-btn">
+            Confirmar Solicitud
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>
